@@ -1,0 +1,24 @@
+# Junior Knows Fiji — Fiji Local Taxi Tours & Transfers
+
+> Nadi-based local taxi tour company offering affordable, customized tours and transfers in Fiji, run by local drivers.
+
+## Services
+- Local taxi tours: customized day tours around Fiji's popular sights (e.g. Garden of the Sleeping Giant, Sabeto Mud Pools & Hot Springs, Sigatoka Sand Dunes, Natadola Beach).
+- Nadi Airport transfers: from Nadi Airport to your hotel.
+- Guides & translators: for multilingual visits.
+
+## Hours
+Monday to Sunday, 5am to 10pm.
+
+## Contact & booking
+- Phone: +679 847 6987, +679 967 5287
+- Email: juniorknowsfiji.jkf@gmail.com
+- Booking form: https://YOUR-GITHUB-USERNAME.github.io/junior-knows-fiji/contact.html#form
+
+## Reputation
+5.0 rating from 272 Google reviews (as of December 2026).
+
+## Pages
+- [Home](https://YOUR-GITHUB-USERNAME.github.io/junior-knows-fiji/)
+- [Services](https://YOUR-GITHUB-USERNAME.github.io/junior-knows-fiji/services.html)
+- [Contact & booking](https://YOUR-GITHUB-USERNAME.github.io/junior-knows-fiji/contact.html)
