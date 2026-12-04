@@ -53,6 +53,7 @@
       el.style.width = Math.ceil(vw * 1.12) + 'px';   /* slight over-scale hides YouTube edge UI */
       el.style.height = Math.ceil(vh * 1.12) + 'px';
     };
+    var shown = false;
     window.onYouTubeIframeAPIReady = function () {
       var id = ytHost.getAttribute('data-video');
       var rate = parseFloat(ytHost.getAttribute('data-rate') || '1');
@@ -74,7 +75,11 @@
           },
           onStateChange: function (e) {
             var f = player.getIframe();
-            if (e.data === YT.PlayerState.PLAYING) { player.setPlaybackRate(rate); f.classList.add('is-playing'); }
+            if (e.data === YT.PlayerState.PLAYING) {
+              player.setPlaybackRate(rate);
+              /* wait until YouTube's title overlay has gone before revealing the film */
+              if (!f.classList.contains('is-playing') && !shown) { shown = true; setTimeout(function () { f.classList.add('is-playing'); }, 2600); }
+            }
             if (e.data === YT.PlayerState.ENDED) { player.seekTo(0); player.playVideo(); }
           }
         }
