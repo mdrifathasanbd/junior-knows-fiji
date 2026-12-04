@@ -13,12 +13,12 @@ Monday to Sunday, 5am to 10pm.
 ## Contact & booking
 - Phone: +679 847 6987, +679 967 5287
 - Email: juniorknowsfiji.jkf@gmail.com
-- Booking form: https://YOUR-GITHUB-USERNAME.github.io/junior-knows-fiji/contact.html#form
+- Booking form: https://mdrifathasanbd.github.io/junior-knows-fiji/contact.html#form
 
 ## Reputation
 5.0 rating from 272 Google reviews (as of December 2026).
 
 ## Pages
-- [Home](https://YOUR-GITHUB-USERNAME.github.io/junior-knows-fiji/)
-- [Services](https://YOUR-GITHUB-USERNAME.github.io/junior-knows-fiji/services.html)
-- [Contact & booking](https://YOUR-GITHUB-USERNAME.github.io/junior-knows-fiji/contact.html)
+- [Home](https://mdrifathasanbd.github.io/junior-knows-fiji/)
+- [Services](https://mdrifathasanbd.github.io/junior-knows-fiji/services.html)
+- [Contact & booking](https://mdrifathasanbd.github.io/junior-knows-fiji/contact.html)

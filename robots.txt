@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://YOUR-GITHUB-USERNAME.github.io/junior-knows-fiji/sitemap.xml
+Sitemap: https://mdrifathasanbd.github.io/junior-knows-fiji/sitemap.xml

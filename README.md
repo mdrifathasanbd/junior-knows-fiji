@@ -2,7 +2,7 @@
 
 A premium, mobile-first redesign concept for **Fiji Local Taxi Tours & Transfers – Junior Knows Fiji**, a Nadi-based taxi tour and airport transfer service.
 
-**Live demo:** https://YOUR-GITHUB-USERNAME.github.io/junior-knows-fiji/
+**Live demo:** https://mdrifathasanbd.github.io/junior-knows-fiji/
 
 > Concept redesign by **Web Work Media** (Rifat). This is a portfolio project, not the official Junior Knows Fiji website.
 
@@ -53,7 +53,7 @@ Plain HTML, CSS and vanilla JavaScript. There is no build step and no dependenci
 1. Create a public repository named `junior-knows-fiji`.
 2. Upload **everything inside this folder** to the root of the repo, including `.nojekyll`.
 3. Go to **Settings → Pages**. Under **Build and deployment**, pick **Deploy from a branch**, then select `main` and `/ (root)`, and click **Save**.
-4. Find and replace `YOUR-GITHUB-USERNAME` with your GitHub username in every file, so the canonical links, share images, sitemap and llms.txt point to the right place.
+4. Find and replace `mdrifathasanbd` with your GitHub username in every file, so the canonical links, share images, sitemap and llms.txt point to the right place.
 5. If you use a different repository name, also update `<base href="/junior-knows-fiji/">` in `404.html`.
 
 ## Before it becomes the official website
