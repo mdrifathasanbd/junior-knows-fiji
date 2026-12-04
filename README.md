@@ -10,7 +10,7 @@ A premium, mobile-first redesign concept for **Fiji Local Taxi Tours & Transfers
 
 ## Highlights
 
-- **Cinematic hero:** a muted, looping background film at 1.25× speed, with soft fades so the text stays readable, and a rotating headline revealed letter by letter
+- **Cinematic hero:** a muted, looping YouTube background film at 1.25× speed, with soft fades so the text stays readable, and a rotating headline revealed letter by letter
 - **3 pages:** Home, Services and Contact, plus a custom 404 page
 - **Booking-first calls to action:** a quick-book bar in the hero, a full booking form, and click-to-call and email links on every page
 - **"A day with Junior" slider:** a sample itinerary with autoplay, arrows, a counter and a progress bar
@@ -41,8 +41,7 @@ Plain HTML, CSS and vanilla JavaScript. There is no build step and no dependenci
 ├── assets/
 │   ├── css/style.css     Design system + layout
 │   ├── js/main.js        Menu, hero video, sliders, reveals, booking form
-│   ├── img/              Optimised photos, favicon, share image
-│   └── video/            Fallback hero video (muted loop)
+│   └── img/              Optimised photos, favicon, share image
 ├── robots.txt
 ├── sitemap.xml
 ├── llms.txt
@@ -62,7 +61,7 @@ Plain HTML, CSS and vanilla JavaScript. There is no build step and no dependenci
 - Remove `<meta name="robots" content="noindex, follow">` from the three pages. It's there so this concept doesn't compete with the client's real site in Google.
 - Remove the "Concept redesign…" line from the footer.
 - **Booking form:** it currently opens the visitor's email app with all the details filled in, which works on any static host. To receive submissions directly instead, connect a form service such as Formspree or FormSubmit.
-- **Hero film:** the background film is Tourism Fiji's official promotional video, embedded through YouTube's player. For a fully branded site, swap it for your own footage. Change `data-video` in `index.html`, or keep only the local MP4 fallback.
+- **Hero film:** the background film is Tourism Fiji's official promotional video, embedded through YouTube's player. For a fully branded site, swap it for your own footage. Change `data-video` in `index.html` to another YouTube video ID.
 - Add the client's social profiles to `sameAs` in the JSON-LD.
 
 ## Credits
