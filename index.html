@@ -157,7 +157,7 @@
     <form class="quick-book up up-3" id="quick-book" aria-label="Quick booking">
       <label class="qb-service">I need<select name="service"><option>Airport transfer</option><option>Local taxi tour</option><option>Guide / translator</option></select></label>
       <label class="qb-pickup">Pickup<input name="pickup" placeholder="Nadi Airport, hotel…"></label>
-      <label class="qb-date">Date<input name="date" type="date"></label>
+      <label class="qb-date">Date<span class="date-wrap"><input name="date" type="date"><span class="date-ph" aria-hidden="true">Select date</span></span></label>
       <label class="qb-guests">Guests<select name="guests"><option value="2">1–2</option><option value="4">3–4</option><option value="5+">5+</option></select></label>
       <button class="btn btn--light" type="submit">Request booking</button>
     </form>
@@ -304,7 +304,7 @@
         <label class="field">Phone / WhatsApp<input name="phone" type="tel" autocomplete="tel" required placeholder="+1 …"></label>
         <label class="field">Email<input name="email" type="email" autocomplete="email" placeholder="you@email.com"></label>
         <label class="field">Service<select name="service"><option>Airport transfer</option><option>Local taxi tour</option><option>Guide / translator</option></select></label>
-        <label class="field">Date<input name="date" type="date" required></label>
+        <label class="field">Date<span class="date-wrap"><input name="date" type="date" required><span class="date-ph" aria-hidden="true">Select date</span></span></label>
         <label class="field">Guests<input name="guests" type="number" min="1" placeholder="2"></label>
         <label class="field full">Pickup location<input name="pickup" placeholder="Nadi Airport, hotel name…"></label>
         <label class="field full">Anything we should know?<textarea name="message" rows="3" placeholder="Flight number, places you’d like to visit…"></textarea></label>

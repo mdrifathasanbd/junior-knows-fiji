@@ -148,7 +148,7 @@
       e.preventDefault();
       ['service', 'pickup', 'date', 'guests'].forEach(function (k) {
         var from = quick.elements[k], to = main.elements[k];
-        if (from && to && from.value) to.value = from.value;
+        if (from && to && from.value) { to.value = from.value; to.dispatchEvent(new Event('change')); }
       });
       document.getElementById('book').scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
       setTimeout(function () { main.elements.name.focus({ preventScroll: true }); }, 700);
@@ -177,6 +177,13 @@
       var note = form.querySelector('.form__note');
       if (note) note.textContent = 'Your email app should open with the booking details. If it doesn’t, call +679 847 6987.';
     });
+  });
+
+  /* ---------- Date fields: consistent empty state (iPhone shows blank dates) ---------- */
+  document.querySelectorAll('input[type="date"]').forEach(function (el) {
+    var sync = function () { el.classList.toggle('is-empty', !el.value); };
+    ['input', 'change', 'blur'].forEach(function (ev) { el.addEventListener(ev, sync); });
+    sync();
   });
 
   /* ---------- Footer year ---------- */
