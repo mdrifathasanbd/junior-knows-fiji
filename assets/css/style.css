@@ -90,8 +90,8 @@ h1, h2, h3, p, figure, blockquote { margin: 0; }
 .hero { position: relative; min-height: 860px; display: flex; flex-direction: column; color: var(--shell); background: linear-gradient(160deg, #1B6E70 0%, var(--lagoon) 45%, var(--ink) 100%); }
 .hero__media { position: absolute; inset: 0; overflow: hidden; }
 .hero__media video, .hero__media > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.hero__yt { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); pointer-events: none; opacity: 0; transition: opacity 1.2s ease; border: 0; }
-.hero__yt.is-playing { opacity: 1; }
+#hero-yt, .hero__yt { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); pointer-events: none; opacity: 0; visibility: hidden; transition: opacity 1.4s ease, visibility 0s linear 1.4s; border: 0; }
+#hero-yt.is-playing, .hero__yt.is-playing { opacity: 1; visibility: visible; transition: opacity 1.4s ease, visibility 0s; }
 .hero__shade { position: absolute; inset: 0; pointer-events: none; }
 .hero__shade--side { background: linear-gradient(90deg, rgba(11,34,40,.78) 0%, rgba(11,34,40,.45) 45%, rgba(11,34,40,.05) 75%); }
 .hero__shade--vert { background: linear-gradient(180deg, rgba(11,34,40,.7) 0%, rgba(11,34,40,0) 22%, rgba(11,34,40,0) 50%, rgba(11,34,40,.92) 100%); }
@@ -116,9 +116,21 @@ h1, h2, h3, p, figure, blockquote { margin: 0; }
 .quick-book .qb-service, .quick-book .qb-pickup { flex: 1 1 200px; }
 .quick-book .qb-date { flex: 1 1 160px; }
 .quick-book .qb-guests { flex: 1 1 120px; }
-.quick-book select, .quick-book input { width: 100%; height: 48px; padding: 0 14px; border-radius: 10px; border: 1px solid rgba(251,248,243,.25); background: rgba(251,248,243,.08); color: var(--shell); font: 500 15px var(--font-sans); color-scheme: dark; }
+.quick-book select, .quick-book input { -webkit-appearance: none; appearance: none; display: block; width: 100%; min-width: 0; height: 48px; line-height: 46px; margin: 0; padding: 0 14px; border-radius: 10px; border: 1px solid rgba(251,248,243,.25); background: rgba(251,248,243,.08); color: var(--shell); font: 500 15px var(--font-sans); color-scheme: dark; }
 .quick-book input::placeholder { color: rgba(251,248,243,.6); }
 .quick-book option { background: var(--ink); color: var(--shell); }
+.quick-book select { padding-right: 40px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23FBF8F3' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; }
+.quick-book input[type="date"] { padding-right: 40px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23FBF8F3' stroke-width='1.8' stroke-linecap='round'%3E%3Crect x='3' y='5' width='18' height='16' rx='2'/%3E%3Cpath d='M3 10h18M8 3v4M16 3v4'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; text-align: left; }
+.quick-book input[type="date"]::-webkit-calendar-picker-indicator { opacity: 0; position: absolute; right: 0; width: 44px; height: 100%; cursor: pointer; }
+.quick-book .qb-date { position: relative; }
+input[type="date"]::-webkit-date-and-time-value { text-align: left; margin: 0; }
+input[type="date"] { position: relative; min-height: 44px; }
+/* iPhone/iPad only: Safari leaves empty date fields blank, so show a placeholder */
+@supports (-webkit-touch-callout: none) {
+  input[type="date"].is-empty::-webkit-date-and-time-value { color: transparent; }
+  input[type="date"].is-empty::before { content: "Select date"; position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: rgba(251,248,243,.6); pointer-events: none; }
+  .field input[type="date"].is-empty::before { left: 0; color: #8A9497; }
+}
 .quick-book .btn { flex: 1 1 180px; border-radius: 10px; font-weight: 700; }
 
 /* inner page hero */
@@ -246,6 +258,10 @@ h1, h2, h3, p, figure, blockquote { margin: 0; }
 .field { display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted-2); }
 .field input, .field select, .field textarea { width: 100%; border: 0; border-bottom: 1px solid #C9C2B6; background: transparent; padding: 10px 0; font: 500 15px var(--font-sans); color: var(--ink); letter-spacing: 0; text-transform: none; color-scheme: light; border-radius: 0; }
 .field option { background: #fff; color: var(--ink); }
+.field input, .field select { -webkit-appearance: none; appearance: none; min-height: 44px; min-width: 0; display: block; }
+.field select { padding-right: 28px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%230B2228' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 4px center; }
+.field input[type="date"], .field input[type="time"] { padding-right: 28px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%230B2228' stroke-width='1.8' stroke-linecap='round'%3E%3Crect x='3' y='5' width='18' height='16' rx='2'/%3E%3Cpath d='M3 10h18M8 3v4M16 3v4'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 4px center; text-align: left; }
+.field input[type="date"]::-webkit-calendar-picker-indicator, .field input[type="time"]::-webkit-calendar-picker-indicator { opacity: 0; position: absolute; right: 0; width: 36px; height: 100%; cursor: pointer; }
 .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-bottom-color: var(--lagoon); }
 .field textarea { resize: vertical; }
 .form .btn { width: 100%; padding: 18px; font-size: 16px; font-weight: 700; }
@@ -318,6 +334,8 @@ h1, h2, h3, p, figure, blockquote { margin: 0; }
   .nav__toggle { display: inline-flex; }
   .hero { min-height: 760px; }
   .hero h1 { font-size: 38px; }
+  .quick-book { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); align-items: end; gap: 14px 12px; padding: 18px; }
+  .quick-book .qb-service, .quick-book .qb-pickup, .quick-book .btn { grid-column: 1 / -1; }
   .rotator { white-space: normal; }
   .rotator .ch { white-space: pre; }
   .hero__shade--mobile { background: rgba(11,34,40,.35); }

@@ -44,7 +44,7 @@
 
   /* ---------- Hero: YouTube background (muted loop, 1.25x) ---------- */
   var ytHost = document.getElementById('hero-yt');
-  if (ytHost && !reduceMotion) {
+  if (ytHost) {
     var media = ytHost.parentElement;
     var sizeCover = function (el) {
       var w = media.clientWidth, h = media.clientHeight, ratio = 16 / 9;
@@ -53,6 +53,7 @@
       el.style.width = Math.ceil(vw * 1.12) + 'px';   /* slight over-scale hides YouTube edge UI */
       el.style.height = Math.ceil(vh * 1.12) + 'px';
     };
+    var shown = false;
     window.onYouTubeIframeAPIReady = function () {
       var id = ytHost.getAttribute('data-video');
       var rate = parseFloat(ytHost.getAttribute('data-rate') || '1');
@@ -74,7 +75,11 @@
           },
           onStateChange: function (e) {
             var f = player.getIframe();
-            if (e.data === YT.PlayerState.PLAYING) { player.setPlaybackRate(rate); f.classList.add('is-playing'); }
+            if (e.data === YT.PlayerState.PLAYING) {
+              player.setPlaybackRate(rate);
+              /* wait until YouTube's title overlay has gone before revealing the film */
+              if (!f.classList.contains('is-playing') && !shown) { shown = true; setTimeout(function () { f.classList.add('is-playing'); }, 2600); }
+            }
             if (e.data === YT.PlayerState.ENDED) { player.seekTo(0); player.playVideo(); }
           }
         }
@@ -84,9 +89,6 @@
     tag.src = 'https://www.youtube.com/iframe_api';
     document.head.appendChild(tag);
   }
-  /* the local fallback video also runs a little faster */
-  var heroVideo = document.querySelector('.hero__media video');
-  if (heroVideo) { heroVideo.defaultPlaybackRate = 1.25; heroVideo.playbackRate = 1.25; }
 
   /* ---------- Sliders ---------- */
   function stepTrack(track, dir) {
@@ -146,7 +148,7 @@
       e.preventDefault();
       ['service', 'pickup', 'date', 'guests'].forEach(function (k) {
         var from = quick.elements[k], to = main.elements[k];
-        if (from && to && from.value) to.value = from.value;
+        if (from && to && from.value) { to.value = from.value; to.dispatchEvent(new Event('change')); }
       });
       document.getElementById('book').scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
       setTimeout(function () { main.elements.name.focus({ preventScroll: true }); }, 700);
@@ -175,6 +177,13 @@
       var note = form.querySelector('.form__note');
       if (note) note.textContent = 'Your email app should open with the booking details. If it doesn’t, call +679 847 6987.';
     });
+  });
+
+  /* ---------- Date fields: consistent empty state (iPhone shows blank dates) ---------- */
+  document.querySelectorAll('input[type="date"]').forEach(function (el) {
+    var sync = function () { el.classList.toggle('is-empty', !el.value); };
+    ['input', 'change', 'blur'].forEach(function (ev) { el.addEventListener(ev, sync); });
+    sync();
   });
 
   /* ---------- Footer year ---------- */
